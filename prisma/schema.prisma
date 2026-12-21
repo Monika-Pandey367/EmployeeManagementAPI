@@ -1,0 +1,30 @@
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Department{
+    id Int   @id @default(autoincrement())
+    name String
+    description String ?
+    createdAt DateTime  @default(now())
+    employees Employee[]
+
+}
+
+model Employee {
+  id           Int        @id @default(autoincrement())
+  name         String
+  email        String     @unique
+  phone        String
+  departmentId Int
+  joiningDate  DateTime
+  salary       Decimal    @db.Decimal(10, 2)
+  createdAt    DateTime   @default(now())
+
+  department   Department @relation(fields: [departmentId], references: [id])
+}
